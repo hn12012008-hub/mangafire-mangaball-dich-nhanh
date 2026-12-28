@@ -1,0 +1,510 @@
+/* MangaFire & MangaBall Dịch Nhanh v4.0.0 - Obsidian Glass + Compositor-Locked Overlay */
+
+#mb-vi-overlay-root,
+.mb-vi-nested-host {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2147483640;
+  overflow: visible;
+  transition: opacity 0.14s ease;
+}
+
+#mb-vi-overlay-root.mb-vi-peek,
+.mb-vi-nested-host.mb-vi-peek {
+  opacity: 0;
+}
+
+.mb-vi-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transform-origin: top left;
+}
+
+/* Status badge on top-left corner of translating / error page */
+.mb-vi-status-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: "Segoe UI", "Roboto", "Noto Sans", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: #f8fafc;
+  background: rgba(11, 17, 32, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mb-vi-status-badge.is-error {
+  background: rgba(127, 29, 29, 0.94);
+  border-color: rgba(252, 165, 165, 0.48);
+  white-space: normal;
+  border-radius: 10px;
+}
+
+.mb-vi-status-badge.is-clickable {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.mb-vi-status-badge.is-clickable:hover {
+  filter: brightness(1.12);
+}
+
+/* Hybrid Smart Placement: In-bubble replacement boxes */
+.mb-vi-hybrid-page {
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mb-vi-inline-mask {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mb-vi-inline-text-wrap {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1px 2px;
+  border-radius: 4px;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: "Segoe UI", "Roboto", "Noto Sans", Arial, sans-serif;
+  line-height: 1.13;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  -webkit-font-smoothing: antialiased;
+  z-index: 3;
+}
+
+.mb-vi-inline-box {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1px 3px;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: "Segoe UI", "Roboto", "Noto Sans", Arial, sans-serif;
+  line-height: 1.13;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  -webkit-font-smoothing: antialiased;
+  z-index: 2;
+}
+
+.mb-vi-inline-text {
+  display: block;
+  width: 100%;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.mb-vi-inline-box.mb-vi-inline-speech {
+  border-radius: 20% / 14%;
+}
+
+.mb-vi-inline-thought {
+  font-style: italic;
+}
+
+.mb-vi-inline-box.mb-vi-inline-thought {
+  border-radius: 22% / 16%;
+}
+
+.mb-vi-inline-narration {
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+.mb-vi-inline-float {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 8px;
+  padding: 2px 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(4px);
+  z-index: 4;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.mb-vi-inline-float.is-dark {
+  background: rgba(11, 17, 32, 0.92);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.32);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.mb-vi-inline-float.mb-vi-inline-thought {
+  border-style: dashed;
+}
+
+.mb-vi-inline-float.mb-vi-inline-narration {
+  border-radius: 4px;
+  background: rgba(255, 251, 235, 0.95);
+  border-color: rgba(180, 83, 9, 0.28);
+}
+
+.mb-vi-inline-float.mb-vi-inline-narration.is-dark {
+  background: rgba(28, 22, 14, 0.93);
+  border-color: rgba(251, 191, 36, 0.36);
+}
+
+.mb-vi-inline-float.mb-vi-inline-sfx {
+  font-weight: 700;
+  border-color: rgba(244, 63, 94, 0.32);
+}
+
+/* 2-Side Margin Callouts + SVG Pointer Arrows (Obsidian Glass) */
+.mb-vi-margin-page {
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mb-vi-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 5;
+}
+
+.mb-vi-conn {
+  transition: opacity 0.15s ease;
+}
+
+.mb-vi-margin-page.has-hover .mb-vi-conn:not(.is-hover) {
+  opacity: 0.18;
+}
+
+.mb-vi-line-halo {
+  fill: none;
+  stroke: rgba(2, 6, 23, 0.72);
+  stroke-width: 3.8px;
+  stroke-linecap: round;
+}
+
+.mb-vi-line {
+  fill: none;
+  stroke: #818cf8;
+  stroke-width: 1.85px;
+  stroke-linecap: round;
+  opacity: 0.88;
+  transition: stroke-width 0.15s ease, opacity 0.15s ease;
+}
+
+.mb-vi-conn.is-hover .mb-vi-line {
+  stroke-width: 3px;
+  opacity: 1;
+}
+
+.mb-vi-dot-ring {
+  fill: rgba(129, 140, 248, 0.24);
+  stroke: none;
+  transition: fill 0.15s ease;
+}
+
+.mb-vi-conn.is-hover .mb-vi-dot-ring {
+  fill: rgba(129, 140, 248, 0.45);
+}
+
+.mb-vi-dot {
+  fill: #818cf8;
+  stroke: #f8fafc;
+  stroke-width: 1.4px;
+}
+
+.mb-vi-conn.mb-vi-kind-thought .mb-vi-line { stroke: #38bdf8; stroke-dasharray: 4 3; }
+.mb-vi-conn.mb-vi-kind-thought .mb-vi-dot { fill: #38bdf8; }
+.mb-vi-conn.mb-vi-kind-thought .mb-vi-dot-ring { fill: rgba(56, 189, 248, 0.24); }
+
+.mb-vi-conn.mb-vi-kind-narration .mb-vi-line { stroke: #fbbf24; }
+.mb-vi-conn.mb-vi-kind-narration .mb-vi-dot { fill: #fbbf24; }
+.mb-vi-conn.mb-vi-kind-narration .mb-vi-dot-ring { fill: rgba(251, 191, 36, 0.24); }
+
+.mb-vi-conn.mb-vi-kind-sfx .mb-vi-line { stroke: #fb7185; }
+.mb-vi-conn.mb-vi-kind-sfx .mb-vi-dot { fill: #fb7185; }
+.mb-vi-conn.mb-vi-kind-sfx .mb-vi-dot-ring { fill: rgba(251, 113, 133, 0.24); }
+
+.mb-vi-margin-card {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: auto;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-family: "Segoe UI", "Roboto", "Noto Sans", Arial, sans-serif;
+  line-height: 1.32;
+  font-weight: 500;
+  color: #f8fafc;
+  background: rgba(11, 17, 32, 0.93);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(129, 140, 248, 0.34);
+  border-left: 3px solid #818cf8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+  cursor: default;
+  z-index: 6;
+}
+
+.mb-vi-margin-card.is-narrow {
+  background: rgba(11, 17, 32, 0.86);
+}
+
+.mb-vi-margin-card.mb-vi-kind-thought {
+  border-color: rgba(56, 189, 248, 0.34);
+  border-left-color: #38bdf8;
+  font-style: italic;
+}
+
+.mb-vi-margin-card.mb-vi-kind-narration {
+  border-color: rgba(251, 191, 36, 0.36);
+  border-left-color: #fbbf24;
+  background: rgba(24, 20, 14, 0.93);
+}
+
+.mb-vi-margin-card.mb-vi-kind-sfx {
+  border-color: rgba(251, 113, 133, 0.36);
+  border-left-color: #fb7185;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.mb-vi-margin-card.is-hover {
+  transform: scale(1.03);
+  background: rgba(23, 32, 54, 0.98);
+  border-color: #a5b4fc;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.54), 0 0 0 1px rgba(129, 140, 248, 0.35);
+  z-index: 8;
+}
+
+.mb-vi-margin-page.has-hover .mb-vi-margin-card:not(.is-hover) {
+  opacity: 0.54;
+}
+
+/* Floating Obsidian Glass dock toolbar */
+#mb-vi-toolbar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483645;
+  display: flex;
+  align-items: center;
+  font-family: "Segoe UI", "Roboto", "Noto Sans", sans-serif;
+  font-size: 11.5px;
+  color: #f1f5f9;
+  user-select: none;
+}
+
+#mb-vi-toolbar .mb-vi-tb-body {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px 5px 10px;
+  border-radius: 999px;
+  background: rgba(11, 17, 32, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+#mb-vi-toolbar .mb-vi-tb-expand {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(167, 139, 250, 0.5);
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+#mb-vi-toolbar .mb-vi-tb-expand:hover {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+#mb-vi-toolbar.mb-vi-collapsed .mb-vi-tb-body {
+  display: none;
+}
+
+#mb-vi-toolbar.mb-vi-collapsed .mb-vi-tb-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mb-vi-tb-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.mb-vi-tb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b;
+  flex-shrink: 0;
+}
+
+.mb-vi-tb-dot.is-ready {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.78);
+}
+
+.mb-vi-tb-dot.is-busy {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.78);
+  animation: mb-vi-pulse 1.1s infinite ease-in-out;
+}
+
+.mb-vi-tb-dot.is-error {
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.78);
+}
+
+@keyframes mb-vi-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.mb-vi-tb-count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.mb-vi-tb-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: rgba(148, 163, 184, 0.22);
+  flex-shrink: 0;
+}
+
+.mb-vi-tb-seg {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+
+.mb-vi-tb-btn {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.mb-vi-tb-btn:hover {
+  background: rgba(79, 70, 229, 0.82);
+  border-color: rgba(165, 180, 252, 0.58);
+  color: #ffffff;
+}
+
+.mb-vi-tb-btn:active {
+  transform: scale(0.96);
+}
+
+.mb-vi-tb-btn.is-active {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  border-color: #a5b4fc;
+  color: #ffffff;
+}
+
+.mb-vi-tb-seg .mb-vi-tb-font {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 7px;
+  font-size: 10.5px;
+}
+
+.mb-vi-tb-seg .mb-vi-tb-font + .mb-vi-tb-font {
+  border-left: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.mb-vi-tb-seg .mb-vi-tb-font:hover {
+  background: rgba(99, 102, 241, 0.72);
+}
+
+.mb-vi-tb-icon {
+  min-width: 26px;
+  padding: 4px 6px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.mb-vi-tb-pro {
+  background: rgba(124, 58, 237, 0.25);
+  border-color: rgba(196, 181, 253, 0.38);
+  color: #ddd6fe;
+}
+
+.mb-vi-tb-pro:hover {
+  background: linear-gradient(135deg, #6d28d9, #4f46e5);
+  border-color: rgba(221, 214, 254, 0.72);
+}
+
+.mb-vi-tb-off {
+  background: rgba(127, 29, 29, 0.3);
+  border-color: rgba(248, 113, 113, 0.32);
+  color: #fecaca;
+}
+
+.mb-vi-tb-off:hover {
+  background: rgba(220, 38, 38, 0.85);
+  border-color: rgba(252, 165, 165, 0.72);
+  color: #ffffff;
+}
+
+.mb-vi-tb-min {
+  padding: 4px 7px;
+  color: #cbd5e1;
+}

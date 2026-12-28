@@ -1,0 +1,71 @@
+================================================================
+  HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG: MANGAFIRE & MANGABALL DỊCH NHANH (v4.2.2)
+  (PC Studio: Gemini + XAI247/DeepSeek V4.1 Flash + Chỉ chèn chữ / Chĩa lề)
+================================================================
+
+1. LẤY API KEY (CHỌN 1 HOẶC DÙNG CẢ 2 ĐỂ TỰ DỰ PHÒNG)
+   - Google Gemini (Miễn phí):
+     + Truy cập: https://aistudio.google.com/apikey
+     + Bấm "Create API key" -> Copy mã key bắt đầu bằng "AIza...".
+   - XAI247 / DeepSeek V4.1 Flash (OpenAI-Compatible):
+     + Truy cập: https://xai247.xyz/dashboard/keys
+     + Tạo API Key -> Copy mã key.
+     + Base URL: https://xai247.xyz/v1 | Model: deepseek-v4.1-flash
+   - Lưu ý: KHÔNG chia sẻ hoặc đăng API Key cá nhân lên GitHub.
+
+2. CÀI ĐẶT & CẬP NHẬT (BRAVE / CHROME / EDGE / CỐC CỐC TRÊN PC)
+   - Mở brave://extensions/ (hoặc chrome://extensions/, edge://extensions/).
+   - Bật "Developer mode" ở góc trên bên phải.
+   - Bấm "Load unpacked" -> chọn ĐÚNG thư mục chứa file manifest.json.
+   - Ghim biểu tượng "VI" màu tím lên thanh công cụ.
+   - Khi cập nhật: bấm ↻ (Reload) ở trang quản lý tiện ích -> F5 tab truyện.
+
+3. DÙNG 1 API HAY 2 API TỰ DỰ PHÒNG
+   - Đang sáng nút tím nào ở tab Chính thì bên đó là API DỊCH CHÍNH:
+     + "Google Gemini" hoặc "XAI247 / DeepSeek".
+   - Khi dán CẢ 2 key sẽ hiện ô tích "Dùng 2 Key tự dự phòng":
+     + GIỮ TÍCH (✓): tự chuyển sang key còn lại khi 429/hết lượt/timeout/chặn ảnh
+       nhạy cảm, và tận dụng Gemini Search khi tự tìm Lore.
+     + BỎ TÍCH: chỉ gọi duy nhất 1 nhà cung cấp & 1 model đang chọn (không đụng key kia).
+   - Bên XAI247/DeepSeek đã tự tắt suy luận thừa (thinking) để xuất JSON nhanh và đủ.
+
+4. HAI CHẾ ĐỘ HIỂN THỊ (BẬT/TẮT TỨC THÌ, 0 TỐN API)
+   - "Chĩa: Tắt" (Mặc định - Chỉ chèn chữ):
+     + Không vẽ mũi tên chĩa lề. Bóng thoại chuẩn giữ mặt nạ polygon khít khung;
+       ô khó/chữ trên nền/SFX hiện nhãn nổi bo tròn đúng màu nền sáng/tối và tự né
+       bóng thoại chuẩn.
+   - "Chĩa: Bật" (Thẻ chĩa lề cho ô dịch khó):
+     + Chỉ giữ bóng thoại khớp polygon rõ ràng trong tranh; toàn bộ ô khó/chữ trên
+       nền/SFX được đẩy ra thẻ lề 2 bên kèm mũi tên SVG.
+   - Chuyển nhanh bằng nút "Chĩa: Tắt / Chĩa: Bật" trên thanh nổi hoặc ô tích
+     "Bật thẻ chĩa ra 2 bên cho ô dịch khó" trong Popup.
+
+5. GIAO DIỆN 3 TAB OBSIDIAN GLASS STUDIO
+   - Tab "Chính"    : Bật/Tắt, chọn Gemini hoặc XAI247/DeepSeek, 3 nút nhanh
+                      (Manhwa / Manga Nhật / Dịch mượt hoặc Siêu nét), chế độ Chĩa,
+                      Web tự bật.
+   - Tab "Lore"     : Tự tra cứu song song 7 nguồn (AniList, MangaUpdates, MangaDex,
+                      Kitsu, MAL/Jikan, Wikipedia, Gemini Search), lập bảng xưng hô
+                      2 chiều & lưu vĩnh viễn 1 lần/bộ truyện.
+   - Tab "Nâng cao" : Ngôn ngữ gốc, độ nét ảnh gửi AI, song song, dịch trước,
+                      giãn nhịp Free, SFX, Cache (300 trang) & hướng dẫn nhanh.
+
+6. KHUYẾN NGHỊ ĐỌC TIẾT KIỆM TRÊN MANGAFIRE
+   - Mở chương trên https://mangafire.to/ -> bấm Cài đặt (⚙) -> chọn "Long Strip".
+   - Chọn nút "Manhwa" (896px) hoặc "Manga Nhật" (1024px) + "Dịch trước 4 trang"
+     + tắt SFX để đọc mượt và ít tốn lượt/token nhất.
+
+7. THANH ĐIỀU KHIỂN NỔI (GÓC DƯỚI PHẢI)
+   - "Cả chương" : dịch sẵn toàn bộ trang trong chương.
+   - "A-" / "A+" : tăng/giảm cỡ chữ thẻ lề (không làm bé chữ trong ô thoại).
+   - "Ẩn" / Alt  : ẩn tạm bản dịch để xem ảnh gốc.
+   - "Chĩa: ..." : bật/tắt nhanh thẻ chĩa ra 2 bên cho ô dịch khó.
+   - "↻"         : dịch lại trang đang xem.
+   - "✨"         : dịch lại riêng trang đang xem (bằng Gemini 3.8 Flash khi dùng Gemini).
+   - "Tắt"       : tắt dịch toàn cục ngay lập tức.
+   - "—"         : thu gọn thành nút tròn "VI".
+
+8. XEM HẠN MỨC GEMINI RPM / RPD
+   - https://aistudio.google.com/rate-limit -> đổi Time Range sang "1 Day".
+   - RPM tự reset sau ~60 giây. RPD reset lúc ~14h–15h chiều giờ Việt Nam.
+================================================================

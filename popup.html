@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>MangaFire &amp; MangaBall Dịch Nhanh</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-wrap">
+          <img src="icons/icon48.png" alt="VI" class="logo">
+        </div>
+        <div class="brand-meta">
+          <h1>MangaFire &amp; MangaBall</h1>
+          <p class="subtitle">v4.2.2 · Gemini &amp; XAI247/DeepSeek</p>
+        </div>
+      </div>
+      <span id="statusPill" class="pill pill-idle">Sẵn sàng</span>
+    </header>
+
+    <nav class="tab-bar" role="tablist" aria-label="Điều hướng cài đặt">
+      <button id="tabMain" type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panelMain">
+        <span class="tab-ico">⚡</span>
+        <span>Chính</span>
+      </button>
+      <button id="tabLore" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelLore">
+        <span class="tab-ico">📖</span>
+        <span>Lore</span>
+        <i id="loreTabDot" class="tab-dot hidden" title="Đã có Lore cho truyện đang mở"></i>
+      </button>
+      <button id="tabAdvanced" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelAdvanced">
+        <span class="tab-ico">⚙</span>
+        <span>Nâng cao</span>
+      </button>
+    </nav>
+
+    <main class="panels">
+      <!-- TAB 1: CHÍNH -->
+      <div id="panelMain" class="tab-panel" role="tabpanel" aria-labelledby="tabMain">
+        <section id="masterCard" class="card master-card">
+          <div class="master-text">
+            <strong id="masterTitle">Đang BẬT dịch truyện</strong>
+            <p id="masterDesc" class="field-desc">Tự dịch khi mở chương truyện. Gạt tắt nếu chỉ muốn xem ảnh gốc.</p>
+          </div>
+          <label class="switch" title="Bật / Tắt toàn bộ tính năng dịch">
+            <input id="globalEnabled" type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </section>
+
+        <section class="card">
+          <div class="provider-bar" role="group" aria-label="Chọn nhà cung cấp AI">
+            <button type="button" class="provider-btn is-active" data-provider="gemini">✨ Google Gemini</button>
+            <button type="button" class="provider-btn" data-provider="openai">⚡ XAI247 / DeepSeek</button>
+          </div>
+
+          <div id="geminiConfigBox" class="provider-box">
+            <div class="field">
+              <div class="field-head">
+                <label for="apiKey">Gemini API Key</label>
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="link">Lấy Key miễn phí ↗</a>
+              </div>
+              <div class="input-row">
+                <input id="apiKey" type="password" placeholder="Dán key AIza... vào đây" autocomplete="off" spellcheck="false">
+                <button id="toggleKeyBtn" type="button" class="icon-btn" title="Hiện/Ẩn API Key">👁</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="modelSelect">Model AI (ưu tiên từ trên xuống)</label>
+                <a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noopener noreferrer" class="link">Hạn mức ↗</a>
+              </div>
+              <select id="modelSelect">
+                <option value="gemini-flash-lite-latest" selected>Gemini 3.5 Flash Lite (Chính · 500 lượt/ngày)</option>
+                <option value="gemini-3.1-flash-lite-preview">Gemini 3.1 Flash Lite (+500 lượt/ngày riêng)</option>
+                <option value="gemma-4-31b-it">Gemma 4 31B (Cày xuyên đêm · 14.4K/ngày)</option>
+                <option value="gemma-4-26b-a4b-it">Gemma 4 26B (Nhẹ nhanh · 14.4K/ngày)</option>
+                <option value="gemini-flash-latest">Gemini 3.8 Flash (Mượt nhất · 20 lượt/ngày)</option>
+                <option value="gemini-3-flash-preview">Gemini 3 Flash (Mượt dự phòng · 20/ngày)</option>
+                <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite (Dự phòng cũ · 20/ngày)</option>
+                <option value="gemma-3-27b-it">Gemma 3 27B (Dự phòng cũ)</option>
+              </select>
+              <p id="modelGuide" class="model-guide"></p>
+              <button id="checkKeyBtn" type="button" class="btn btn-secondary full-w">Kiểm tra Key &amp; Tải tất cả Model</button>
+              <p id="keyFeedback" class="feedback hidden"></p>
+            </div>
+          </div>
+
+          <div id="openaiConfigBox" class="provider-box hidden">
+            <div class="field">
+              <label>Chọn nhanh Gateway OpenAI-Compatible</label>
+              <div class="gateway-row">
+                <button type="button" class="gateway-btn is-active" data-url="https://xai247.xyz/v1" data-model="deepseek-v4.1-flash">XAI247</button>
+                <button type="button" class="gateway-btn" data-url="https://api.deepseek.com/v1" data-model="deepseek-flash">DeepSeek</button>
+                <button type="button" class="gateway-btn" data-url="https://openrouter.ai/api/v1" data-model="deepseek/deepseek-chat">OpenRouter</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="openaiBaseUrl">Base URL</label>
+                <a href="https://xai247.xyz/dashboard/keys" target="_blank" rel="noopener noreferrer" class="link">Lấy Key XAI247 ↗</a>
+              </div>
+              <input id="openaiBaseUrl" type="text" placeholder="https://xai247.xyz/v1" value="https://xai247.xyz/v1" autocomplete="off" spellcheck="false">
+            </div>
+
+            <div class="field">
+              <label for="openaiApiKey">API Key (OpenAI-Compatible)</label>
+              <div class="input-row">
+                <input id="openaiApiKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+                <button id="toggleOpenaiKeyBtn" type="button" class="icon-btn" title="Hiện/Ẩn API Key">👁</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="openaiModel">Model ID (hỗ trợ Vision đọc ảnh)</label>
+              <input id="openaiModel" type="text" placeholder="deepseek-v4.1-flash" value="deepseek-v4.1-flash" autocomplete="off" spellcheck="false">
+              <select id="openaiModelSelect" class="hidden" aria-label="Danh sách Model tải từ Gateway"></select>
+              <p id="openaiModelGuide" class="model-guide">Khuyên dùng: <strong>deepseek-v4.1-flash</strong> (trên XAI247) hoặc <strong>deepseek-flash</strong> (DeepSeek gốc) — hỗ trợ đọc ảnh, nhanh &amp; rẻ.</p>
+              <button id="checkOpenaiBtn" type="button" class="btn btn-secondary full-w">Kiểm tra Key &amp; Tải Model</button>
+              <p id="openaiFeedback" class="feedback hidden"></p>
+            </div>
+          </div>
+
+          <div id="dualKeyBanner" class="dual-key-banner hidden">
+            <label class="checkbox-row dual-key-toggle">
+              <input id="allowCrossFallback" type="checkbox" checked>
+              <span><strong>Dùng 2 Key tự dự phòng</strong> (tự cứu khi 429/chặn ảnh &amp; tìm Lore). Bỏ tích nếu chỉ muốn dùng đúng 1 API đang chọn.</span>
+            </label>
+          </div>
+        </section>
+
+        <section id="presetCard" class="card">
+          <div class="field">
+            <label>Cấu hình nhanh theo nhu cầu</label>
+            <div class="preset-row">
+              <button id="presetManhwa" type="button" class="preset-btn" title="Flash Lite + 896px + giãn nhịp Free — cày Manhwa nhiều chương ít tốn lượt">⚡ Manhwa Free</button>
+              <button id="presetManga" type="button" class="preset-btn" title="Flash Lite + 1024px + giãn nhịp Free — đọc rõ chữ Kanji Nhật nhỏ">🇯🇵 Manga Nhật</button>
+              <button id="presetSmooth" type="button" class="preset-btn" title="Flash đầy đủ + 1024px + 1 luồng — dịch thoát ý mượt nhất">✨ Dịch mượt</button>
+            </div>
+            <p id="presetGuide" class="field-guide"></p>
+            <div class="checkbox-wrap mode-toggle-wrap">
+              <label class="checkbox-row">
+                <input id="showMarginCards" type="checkbox">
+                <span>Bật thẻ chĩa ra 2 bên cho ô dịch khó</span>
+              </label>
+              <p class="field-desc">Tắt (mặc định): chỉ chèn chữ gọn lên tranh. Bật: đẩy ô khó/chữ trên nền ra thẻ chĩa lề (không chèn đè).</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="site-row">
+            <label class="checkbox-row">
+              <input id="autoMangafire" type="checkbox" checked>
+              <span>Tự bật trên <strong>mangafire.to</strong> <em class="rec-tag">Khuyên dùng</em></span>
+            </label>
+            <label class="checkbox-row">
+              <input id="autoMangaball" type="checkbox" checked>
+              <span>Tự bật trên <strong>mangaball.net</strong></span>
+            </label>
+          </div>
+          <button id="toggleHostBtn" type="button" class="btn btn-outline full-w">Bật/Tắt dịch trên trang hiện tại</button>
+        </section>
+      </div>
+
+      <!-- TAB 2: LORE -->
+      <div id="panelLore" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabLore">
+        <section class="card lore-head-card">
+          <div class="lore-title-row">
+            <span class="lore-label">Truyện hiện tại</span>
+            <span id="loreCurrentBadge" class="lore-badge">Chưa nhận diện</span>
+          </div>
+          <div class="checkbox-wrap">
+            <label class="checkbox-row">
+              <input id="autoFetchLore" type="checkbox" checked>
+              <span>Tự tìm Lore chi tiết khi mở truyện mới</span>
+            </label>
+            <p class="field-desc">Tự tra song song 6 kho truyện (AniList, MangaUpdates, MangaDex, Kitsu, MAL, Wikipedia) và lưu vĩnh viễn 1 lần/bộ.</p>
+          </div>
+          <div class="checkbox-wrap">
+            <label class="checkbox-row">
+              <input id="loreDeepSearch" type="checkbox" checked>
+              <span>Kết hợp Google Search đào sâu nhân vật, wiki &amp; xưng hô</span>
+            </label>
+            <p class="field-desc">Bổ sung tuổi tác, ngoại hình nhận diện, vai vế, kính ngữ gốc &amp; ma trận xưng hô 2 chiều chi tiết hơn.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="field">
+            <div class="field-head">
+              <label for="loreTitleInput">Tên truyện để tra cứu</label>
+              <span class="mini-hint">Anh / Nhật / Hàn / Romaji</span>
+            </div>
+            <input id="loreTitleInput" type="text" placeholder="Ví dụ: Pyeongyeon Sonyeo / A Bias Girl" autocomplete="off" spellcheck="false">
+            <button id="fetchLoreBtn" type="button" class="btn btn-secondary full-w">🔎 Tự tìm Lore chi tiết (6 kho + Web Search)</button>
+            <p id="loreStatus" class="feedback hidden"></p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="field">
+            <div class="field-head">
+              <label for="loreSummary">Bản tóm tắt Lore gắn cho AI</label>
+              <span id="loreCharCount" class="char-count">0 từ · 0 ký tự</span>
+            </div>
+            <textarea id="loreSummary" rows="12" placeholder="Lore tự tìm sẽ hiện ở đây (ưu tiên Mục 2 Bảng xưng hô 2 chiều &amp; Mục 3 Ngoại hình nhận diện) — hoặc bạn có thể tự chỉnh sửa để AI xưng hô chuẩn tuyệt đối..."></textarea>
+            <div class="btn-row-2">
+              <button id="saveLoreBtn" type="button" class="btn btn-primary">Lưu Lore</button>
+              <button id="deleteLoreBtn" type="button" class="btn btn-danger-soft">Xóa Lore</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: NÂNG CAO -->
+      <div id="panelAdvanced" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabAdvanced">
+        <section class="card">
+          <div class="field">
+            <label for="sourceLang">Ngôn ngữ gốc</label>
+            <select id="sourceLang">
+              <option value="auto">Tự động (Anh &amp; Nhật)</option>
+              <option value="ja">Tiếng Nhật (Manga)</option>
+              <option value="en">Tiếng Anh (Manhwa / Comic)</option>
+            </select>
+            <p class="field-desc">Chọn Tự động nếu bạn đọc cả truyện tiếng Anh lẫn tiếng Nhật.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="maxImageSize">Độ nét ảnh gửi AI</label>
+              <select id="maxImageSize">
+                <option value="896" selected>896px — Manhwa</option>
+                <option value="1024">1024px — Manga rõ</option>
+                <option value="1280">1280px — Siêu nét</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="concurrency">Số trang song song</label>
+              <select id="concurrency">
+                <option value="1">1 (An toàn nhất)</option>
+                <option value="2" selected>2 (Cân bằng)</option>
+                <option value="3">3 (Nhanh)</option>
+                <option value="4">4 (Có Billing)</option>
+              </select>
+            </div>
+          </div>
+          <p class="field-desc">Chỉ áp dụng cho bản sao gửi AI đọc chữ (KHÔNG làm mờ ảnh trên web). Manga Nhật chữ nhỏ nên để 1024px.</p>
+
+          <div class="field">
+            <label for="prefetchCount">Dịch trước các trang phía sau</label>
+            <select id="prefetchCount">
+              <option value="0">Chỉ dịch trang đang xem</option>
+              <option value="4" selected>Dịch trước 4 trang (Tiết kiệm lượt)</option>
+              <option value="8">Dịch trước 8 trang</option>
+              <option value="999">Tự động dịch sẵn cả chương</option>
+            </select>
+            <p class="field-desc">Dịch ngầm trước khi cuộn tới để đọc mượt. Để 4 trang giúp tiết kiệm lượt ngày.</p>
+          </div>
+
+          <div class="checkbox-wrap">
+            <label class="checkbox-row">
+              <input id="freeTierSafe" type="checkbox" checked>
+              <span>Giãn nhịp tự động cho gói Free <em>(tránh 429)</em></span>
+            </label>
+            <p class="field-desc">Tự giãn vài giây giữa các lượt gọi để không vượt trần RPM. Tắt nếu đã bật Billing.</p>
+          </div>
+
+          <div class="checkbox-wrap">
+            <label class="checkbox-row">
+              <input id="includeSfx" type="checkbox">
+              <span>Dịch hiệu ứng âm thanh (SFX)</span>
+            </label>
+            <p class="field-desc">Dịch thêm tiếng động nền (RẦM, VÙ...). Tắt giúp dịch nhanh và thoáng khung tranh hơn.</p>
+          </div>
+        </section>
+
+        <section class="card cache-wrap">
+          <div class="cache-card">
+            <div class="cache-info">
+              <span>Bộ nhớ đệm trang dịch (Cache)</span>
+              <strong id="cacheCount">0 trang</strong>
+            </div>
+            <button id="clearCacheBtn" type="button" class="btn btn-danger-soft">Xóa cache</button>
+          </div>
+          <p class="field-desc">Lưu tối đa 300 trang đã dịch trên máy — mở lại hiện tức thì, tốn 0 lượt API.</p>
+        </section>
+
+        <details class="card help-box">
+          <summary>❓ Hướng dẫn nhanh: 2 Key, Long Strip, Chĩa lề &amp; Thanh nổi</summary>
+          <div class="help-content">
+            <div class="help-group">
+              <strong>Dùng Gemini &amp; XAI247 / DeepSeek (1 hoặc 2 Key):</strong>
+              <ul class="help-list">
+                <li><strong>XAI247:</strong> chọn <strong>⚡ XAI247 / DeepSeek</strong> → bấm nút <code>XAI247</code> (<code>https://xai247.xyz/v1</code>, model <code>deepseek-v4.1-flash</code>) → dán key &amp; tải model.</li>
+                <li><strong>1 API hay 2 API:</strong> dán cả 2 key sẽ tự hiện ô <strong>Dùng 2 Key tự dự phòng</strong>. Bỏ tích nếu chỉ muốn dùng đúng 1 API đang chọn.</li>
+              </ul>
+            </div>
+            <div class="help-group">
+              <strong>Đọc tiết kiệm trên MangaFire (Long Strip):</strong>
+              <ul class="help-list">
+                <li><strong>Bật Long Strip:</strong> mở chương → bấm giữa màn hình / <strong>Cài đặt (⚙)</strong> → chọn <strong><code>Long Strip</code> (Cuộn dọc)</strong>.</li>
+                <li>Kết hợp <strong>Dịch trước 4 trang</strong> + tắt <strong>SFX</strong> + <code>896px</code> (Anh) / <code>1024px</code> (Nhật) để đọc 0 giây chờ &amp; ít tốn lượt nhất.</li>
+              </ul>
+            </div>
+            <div class="help-group">
+              <strong>Bảng chọn Model (Gemini):</strong>
+              <ul class="help-list">
+                <li><strong>Hằng ngày (~1.000/ngày):</strong> <code>Gemini 3.5 Flash Lite</code> (500) → <code>Gemini 3.1 Flash Lite</code> (+500).</li>
+                <li><strong>Cày xuyên đêm:</strong> <code>Gemma 4 31B</code> hoặc <code>26B</code> — <strong>14.4K lượt/ngày</strong> (giữ Giãn nhịp Free).</li>
+                <li><strong>Thoại khó / ẩn ý:</strong> bấm <kbd>✨</kbd> trên thanh nổi để dịch lẻ bằng <code>Gemini 3.8 Flash</code> (20/ngày).</li>
+                <li><strong>Bỏ qua:</strong> nhóm ghi <code>0/0</code> (<code>Neon</code>, <code>Carbon</code>, <code>3.1 Pro</code>, <code>Nano Banana</code>) và <code>Live</code>/<code>TTS</code>/<code>Embedding</code>.</li>
+              </ul>
+            </div>
+            <div class="help-group">
+              <strong>Thanh nổi &amp; Phím tắt:</strong>
+              <ul class="help-list">
+                <li><kbd>Cả chương</kbd> Dịch sẵn toàn bộ trang trong chương.</li>
+                <li><kbd>A-</kbd>/<kbd>A+</kbd> Chỉnh cỡ chữ thẻ lề (không làm bé chữ trong ô!).</li>
+                <li><kbd>Ẩn</kbd> hoặc giữ phím <kbd>Alt</kbd> để xem tạm ảnh gốc.</li>
+                <li><kbd>Chĩa: Tắt</kbd>/<kbd>Bật</kbd> Đổi tức thì giữa <em>Chỉ chèn chữ</em> và <em>Thẻ chĩa lề cho ô khó</em>.</li>
+                <li><kbd>↻</kbd> Dịch lại trang đang xem · <kbd>✨</kbd> Dịch lại bằng Flash đầy đủ.</li>
+              </ul>
+            </div>
+            <div class="help-group">
+              <strong>Màu viền thẻ lề &amp; mũi tên (khi bật Chĩa):</strong>
+              <div class="legend-grid">
+                <span><i class="c-dot c-dot-speech"></i>Tím: Lời thoại thường</span>
+                <span><i class="c-dot c-dot-thought"></i>Xanh nét đứt: Suy nghĩ</span>
+                <span><i class="c-dot c-dot-narration"></i>Vàng cam: Dẫn chuyện</span>
+                <span><i class="c-dot c-dot-sfx"></i>Đỏ hồng: Âm thanh (SFX)</span>
+              </div>
+            </div>
+            <div class="help-group">
+              <strong>RPM / RPD &amp; lỗi 429 (Gemini):</strong>
+              <ul class="help-list">
+                <li><strong>RPM</strong> (lượt/phút): chờ ~60s. <strong>RPD</strong> (lượt/ngày): reset lúc ~14h–15h giờ VN.</li>
+                <li>Bấm <strong>Hạn mức ↗</strong> ở tab Chính rồi đổi <strong>Time Range</strong> sang <strong>1 Day</strong> để xem thực tế.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <button id="saveBtn" type="button" class="btn btn-primary full-w">Lưu cài đặt</button>
+      <p class="hint">Mẹo: Di chuột vào thẻ lề để sáng mũi tên · Giữ <kbd>Alt</kbd> để ẩn tạm.</p>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
